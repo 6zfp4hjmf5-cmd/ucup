@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permohonan Maaf</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffe6e6;
+            color: #333;
+            text-align: center;
+            padding: 50px;
+            overflow-x: hidden;
+        }
+        h1 {
+            color: #ff4d4d;
+            animation: bounce 2s infinite, rainbow 3s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        @keyframes rainbow {
+            0% { color: #ff4d4d; }
+            25% { color: #ff9900; }
+            50% { color: #ffff00; }
+            75% { color: #00ff00; }
+            100% { color: #ff4d4d; }
+        }
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            animation: fadeIn 2s ease-in;
+        }
+        img {
+            max-width: 300px;
+            height: auto;
+            margin: 20px 0;
+            animation: wiggle 3s infinite;
+            transition: transform 0.3s;
+        }
+        img:hover {
+            transform: rotate(10deg) scale(1.1);
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            animation: slideIn 1.5s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        button {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            border-radius: 5px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        button:hover {
+            background-color: #cc0000;
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        #funny-message {
+            display: none;
+            font-size: 20px;
+            color: #ff4d4d;
+            margin-top: 20px;
+            animation: zoomIn 0.5s;
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            color: #ff4d4d;
+            font-size: 24px;
+            animation: float 5s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    <div class="container">
+        <h1>Maafkan Aku, Sayang ð¢</h1>
+        <img src="https://example.com/gambar-maaf.jpg" alt="Gambar maaf" onerror="this.style.display='none';"> <!-- Ganti dengan URL gambar Anda, atau hapus jika tidak ada -->
+        <p>Aku tahu aku telah membuat kesalahan. Aku minta maaf dari lubuk hati yang paling dalam. Kamu adalah segalanya bagiku, dan aku berjanji akan lebih baik lagi. Maukah kamu memaafkanku?</p>
+        <button onclick="showFunnyMessage()">Klik untuk Kejutan Lucu!</button>
+        <p id="funny-message">Haha! Aku tahu aku salah, tapi aku juga yang paling lucu di dunia kan? ð Maaf ya, sayang! Aku janji bakal bikin kamu ketawa setiap hari!</p>
+        <p>Dengan cinta,<br>ucupp gantengg</p>
+    </div>
+    <script>
+        function showFunnyMessage() {
+            const message = document.getElementById('funny-message');
+            message.style.display = 'block';
+        }
+
+        // Animasi hati jatuh
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = 'â¤ï¸';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 500);
+    </script>
+</body>
+</html>
